@@ -1,0 +1,1022 @@
+/* ==========================================================
+   Base + Theme Variables
+   ========================================================== */
+
+:root {
+  --bg: #0b0d12;
+  --surface: #121622;
+  --text: #eef2ff;
+  --muted: #b7c0e0;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #7c5cff;
+  --accent-2: #31d0aa;
+  --error-color: #ffb4b4;
+  --success-color: #31d0aa;
+
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --transition: 0.3s ease;
+
+  --container: 1100px;
+  --gap: 1.2rem;
+  --header-h: 72px;
+}
+
+[data-theme="light"] {
+  --bg: #f7f8ff;
+  --surface: #ffffff;
+  --text: #101320;
+  --muted: #4b556a;
+  --border: rgba(16, 19, 32, 0.12);
+  --accent: #4f46e5;
+  --accent-2: #059669;
+  --shadow: 0 10px 30px rgba(16, 19, 32, 0.08);
+  --error-color: #b91c1c;
+  --success-color: #059669;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* Disable all animations for users who prefer reduced motion */
+  .fade-in,
+  .fade-in.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(124, 92, 255, 0.18), transparent),
+    radial-gradient(900px 500px at 90% 15%, rgba(49, 208, 170, 0.12), transparent),
+    var(--bg);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* ==========================================================
+   Layout Helpers
+   ========================================================== */
+
+.container {
+  width: min(var(--container), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section__title {
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+  margin: 0 0 0.7rem;
+  letter-spacing: -0.02em;
+}
+
+.section__lead {
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  width: fit-content;
+}
+
+/* ==========================================================
+   Scroll-triggered Fade-in Animations (A2: Requirement 4)
+   ========================================================== */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   Header / Nav
+   ========================================================== */
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(10, 12, 18, 0.55);
+  border-bottom: 1px solid var(--border);
+  transition: background-color var(--transition);
+}
+
+[data-theme="light"] .site-header {
+  background: rgba(247, 248, 255, 0.7);
+}
+
+.nav {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(var(--container), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav__toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+}
+
+.nav__toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  margin: 4px 0;
+  border-radius: 999px;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav__links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible {
+  color: var(--text);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle__text {
+  font-weight: 700;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+
+.hero {
+  padding-top: calc(3.5rem + 0.5rem);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  margin: 0.6rem 0 0.4rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hero__subtitle {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.hero__meta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.avatar {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+/* ==========================================================
+   Components — Cards
+   ========================================================== */
+
+.cards {
+  display: grid;
+  gap: var(--gap);
+}
+
+.cards--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* A2: Hover effect on cards */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+}
+
+.card__title {
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.card__text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+/* ==========================================================
+   Components — Buttons
+   ========================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: filter var(--transition), background-color var(--transition),
+    transform var(--transition);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  filter: brightness(1.08);
+  transform: scale(1.02);
+}
+
+.btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================
+   Projects — Filter Buttons (A2: Requirement 2)
+   ========================================================== */
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ==========================================================
+   Projects — Search (A2: Requirement 2)
+   ========================================================== */
+
+.project-search {
+  margin-bottom: 1.2rem;
+}
+
+#projectSearch {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+#projectSearch:focus {
+  border-color: rgba(124, 92, 255, 0.7);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.18);
+}
+
+/* ==========================================================
+   Projects — Cards
+   ========================================================== */
+
+.projects {
+  display: grid;
+  gap: 1.3rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+/* A2: Hover effect on project cards */
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+}
+
+.project__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project__body {
+  padding: 1.2rem;
+}
+
+.project__title {
+  margin: 0 0 0.45rem;
+  letter-spacing: -0.02em;
+}
+
+.project__desc {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+
+.project__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0 0 0.9rem;
+}
+
+.project__tags li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+}
+
+.project__tags li:hover {
+  border-color: var(--accent);
+}
+
+.project__links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.link {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color var(--transition);
+}
+
+.link:hover,
+.link:focus-visible {
+  border-bottom-color: var(--text);
+}
+
+/* Empty state */
+.empty-state {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  padding: 2rem 0;
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+/* ==========================================================
+   Fun Fact Section (A2: Requirement 3 — API)
+   ========================================================== */
+
+.fun-fact-wrapper {
+  text-align: center;
+}
+
+.fun-fact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.fun-fact__text {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin: 0 0 1.2rem;
+  min-height: 2rem;
+  transition: opacity var(--transition);
+}
+
+.fun-fact__loading {
+  display: none;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.fun-fact__loading.visible {
+  display: block;
+}
+
+.fun-fact__error {
+  display: none;
+  color: var(--error-color);
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.fun-fact__error.visible {
+  display: block;
+}
+
+/* ==========================================================
+   Contact Form
+   ========================================================== */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.2rem;
+}
+
+.form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+label {
+  font-weight: 800;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(124, 92, 255, 0.7);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.18);
+}
+
+.error {
+  color: var(--error-color);
+    font-size: 0.92rem;
+  min-height: 1.1rem;
+}
+
+.form__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.form__status {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+  min-height: 1.2rem;
+}
+
+.form__status.success {
+  color: var(--success-color);
+}
+
+.form__status.error {
+  color: var(--error-color);
+}
+
+.contact__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.contact__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.contact__list a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.contact__list a:hover,
+.contact__list a:focus-visible {
+  color: var(--accent);
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.4rem 0 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================
+   Utility States
+   ========================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+
+@media (max-width: 900px) {
+  .hero__grid,
+  .contact,
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .cards--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project__img {
+    min-height: 220px;
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav__toggle {
+    display: inline-block;
+  }
+
+  .nav__links {
+    position: absolute;
+    top: calc(var(--header-h) + 0.5rem);
+    right: 1rem;
+    left: 1rem;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .nav__links.is-open {
+    display: flex;
+  }
+
+  .nav__links a,
+  .theme-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero {
+    padding-top: 2.2rem;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .cards--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions,
+  .project__links,
+  .form__actions,
+  .project-filters {
+    gap: 0.6rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(var(--container), calc(100% - 1.2rem));
+  }
+
+  .section__title {
+    font-size: 1.45rem;
+  }
+
+  .hero__title {
+    font-size: 1.9rem;
+  }
+
+  .fun-fact-card,
+  .form,
+  .contact__card,
+  .card,
+  .project__body {
+    padding: 1rem;
+  }
+
+  #projectSearch {
+    max-width: 100%;
+  }
+}
+/* ==========================================================
+   ASSIGNMENT 3 — NEW STYLES (append to existing styles.css)
+   ========================================================== */
+
+/* ----- Visitor Name Bar ----- */
+.visitor-bar {
+  background: var(--color-surface, #f0f0f0);
+  border-bottom: 1px solid var(--color-border, #ddd);
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+}
+
+[data-theme="dark"] .visitor-bar {
+  background: #1e1e2e;
+  border-bottom-color: #333;
+}
+
+.visitor-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.visitor-bar__greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#visitorNameInput {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  max-width: 180px;
+}
+
+[data-theme="dark"] #visitorNameInput {
+  background: #2a2a3d;
+  border-color: #444;
+  color: #eee;
+}
+
+/* ----- Small Button Variant ----- */
+.btn--small {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+/* ----- Visit Timer ----- */
+.visit-timer {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #ddd);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+[data-theme="dark"] .visit-timer {
+  background: #1e1e2e;
+  border-color: #333;
+  color: #ccc;
+}
+
+/* ----- Section Toggle Button ----- */
+.section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toggle-section-btn {
+  white-space: nowrap;
+}
+
+/* ----- Project Controls (search + sort row) ----- */
+.project-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.project-controls .project-search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.project-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-sort label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-sort select {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--color-surface, #fff);
+  color: inherit;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .project-sort select {
+  background: #2a2a3d;
+  border-color: #444;
+  color: #eee;
+}
+
+/* ----- Project Date ----- */
+.project__date {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted, #888);
+  margin: 0.25rem 0 0.5rem;
+}
+
+/* ----- GitHub Repos Section ----- */
+.github-repos__loading,
+.github-repos__error {
+  display: none;
+  text-align: center;
+  padding: 1rem;
+}
+
+.github-repos__loading.visible,
+.github-repos__error.visible {
+  display: block;
+}
+
+.github-repos__error {
+  color: #e74c3c;
+}
+
+/* ----- Card Meta (for GitHub repo stats) ----- */
+.card__meta {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-muted, #888);
+}
+
+/* ----- Form Invalid State ----- */
+.input--invalid {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+/* ----- Responsive adjustments ----- */
+@media (max-width: 600px) {
+  .project-controls {
+    flex-direction: column;
+  }
+
+  .visitor-bar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .visit-timer {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
